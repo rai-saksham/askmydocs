@@ -1,0 +1,1 @@
+1) Klangbunrueang, R., Pookduang, P., Chansanam, W., & Lunrasri, T. (2025). AI-Powered Lung Cancer Detection: Assessing VGG16 and CNN Architectures for CT Scan Image Classification. Informatics, 12(1), 18. https://doi.org/10.3390/informatics12010018
