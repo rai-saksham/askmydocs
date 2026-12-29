@@ -19,3 +19,4 @@ REFUSAL_THRESHOLD = float(os.getenv("REFUSAL_THRESHOLD", "-5"))
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq")
 LLM_MODEL = os.getenv("LLM_MODEL", "").strip()
 MAX_FILE_MB = 25
+RERANK_CANDIDATES = int(os.getenv("RERANK_CANDIDATES", "20"))

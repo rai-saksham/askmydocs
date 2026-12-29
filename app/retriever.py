@@ -28,7 +28,7 @@ def retrieve(store, question, top_k=None, mode="hybrid_rerank", score_fn=rerank_
     ids = store.vector_search(question, config.CANDIDATES)
     if mode != "vector":
         ids = rrf([ids, store.keyword_search(question, config.CANDIDATES)])
-    hits = [dict(store.chunks[i]) for i in ids]
+    hits = [dict(store.chunks[i]) for i in ids[:config.RERANK_CANDIDATES]]
     if mode == "hybrid_rerank" and hits:
         for hit, score in zip(hits, score_fn(question, [h["text"] for h in hits])):
             hit["score"] = score
