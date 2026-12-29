@@ -36,7 +36,13 @@ def answer(store, question: str, llm=None, retrieve_fn=retrieve) -> dict:
     refused = text.replace("’", "'").startswith("I don't know")
     if refused or not cited or not cited <= allowed:
         return result(REFUSAL, [])
-    used = [h for h in hits if (h["source"], h["page"]) in cited]
-    return result(
-        text, [{"source": h["source"], "page": h["page"], "chunk": h["text"]} for h in used]
-    )
+    pages = {}
+    for h in hits:
+        key = (h["source"], h["page"])
+        if key in cited:
+            pages.setdefault(key, []).append(h["text"])
+    citations = [
+        {"source": s, "page": p, "chunk": "\n\n...\n\n".join(texts)}
+        for (s, p), texts in pages.items()
+    ]
+    return result(text, citations)
