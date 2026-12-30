@@ -20,7 +20,7 @@ def get_llm():
         _require("GOOGLE_API_KEY")
         from langchain_google_genai import ChatGoogleGenerativeAI
 
-        return ChatGoogleGenerativeAI(model=config.LLM_MODEL or "gemini-3.8-flash")
+        return ChatGoogleGenerativeAI(model=config.LLM_MODEL or "gemini-3.5-flash-lite")
     if config.LLM_PROVIDER == "ollama":
         from langchain_ollama import ChatOllama
 
