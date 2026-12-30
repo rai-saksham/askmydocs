@@ -8,7 +8,7 @@ Upload PDFs, ask questions in chat, and get answers drawn from those documents, 
  
 > Please don't upload private or sensitive documents. Retrieved text is sent to an external LLM provider. The demo runs on free tiers, so it may be slow to wake or hit a daily limit.
  
-![AskMyDocs answering a question with a page citation](assets/demo.png)
+![AskMyDocs answering a question with a page citation](assets/demo1.png)
  
 ## What it does
  
