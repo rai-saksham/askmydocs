@@ -25,7 +25,7 @@ if not API:
 
 
 def call(path, **kwargs):
-    response = httpx.post(f"{API}{path}", timeout=180, **kwargs)
+    response = httpx.post(f"{API}{path}", timeout=900, **kwargs)
     if response.is_error:
         raise RuntimeError(response.json().get("detail", "Request failed"))
     return response.json()

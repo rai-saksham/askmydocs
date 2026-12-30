@@ -22,4 +22,8 @@ def add_pdf(store, name: str, data: bytes) -> int:
 
 
 def load_samples(store) -> dict[str, int]:
-    return {p.name: add_pdf(store, p.name, p.read_bytes()) for p in config.SAMPLE_DIR.glob("*.pdf")}
+    indexed = store.documents()
+    return {
+        p.name: indexed.get(p.name) or add_pdf(store, p.name, p.read_bytes())
+        for p in config.SAMPLE_DIR.glob("*.pdf")
+    }
