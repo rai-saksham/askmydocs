@@ -1,4 +1,5 @@
 """Validated ingestion."""
+
 from pathlib import Path
 
 from app import config

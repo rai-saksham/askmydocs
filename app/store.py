@@ -1,4 +1,5 @@
 """Chroma (vectors) plus an in-memory BM25 index built from the same chunks."""
+
 import re
 from collections import Counter
 

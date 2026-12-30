@@ -1,4 +1,5 @@
 """HTTP API."""
+
 import logging
 from functools import lru_cache
 

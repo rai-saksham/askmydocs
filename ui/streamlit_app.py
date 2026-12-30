@@ -1,4 +1,5 @@
 """Chat UI."""
+
 import os
 import sys
 import tempfile
@@ -31,8 +32,19 @@ def call(path, **kwargs):
     return response.json()
 
 
+@st.cache_resource(show_spinner=False)
+def sample_store():
+    store = Store(tempfile.mkdtemp())
+    load_samples(store)
+    return store
+
+
 def samples():
-    return call("/load-samples") if API else load_samples(st.session_state.store)
+    if API:
+        return call("/load-samples")
+    st.session_state.store = sample_store()
+    st.session_state.shared = True
+    return st.session_state.store.documents()
 
 
 def upload(files):
@@ -40,6 +52,9 @@ def upload(files):
         return call("/upload", files=[("files", (f.name, f.getvalue())) for f in files])
     if len(files) > 10:
         raise ValueError("Upload at most 10 files")
+    if st.session_state.get("shared"):
+        st.session_state.store = Store(tempfile.mkdtemp())
+        st.session_state.shared = False
     return {f.name: add_pdf(st.session_state.store, f.name, f.getvalue()) for f in files}
 
 
@@ -81,8 +96,14 @@ if question := st.chat_input("Ask about your documents"):
     try:
         with st.spinner("Searching"):
             r = ask(question)
-        messages.append({"role": "assistant", "text": r["answer"],
-                         "citations": r["citations"], "latency": r["latency_ms"]})
+        messages.append(
+            {
+                "role": "assistant",
+                "text": r["answer"],
+                "citations": r["citations"],
+                "latency": r["latency_ms"],
+            }
+        )
         show(messages[-1])
     except Exception as exc:
         st.error(str(exc))

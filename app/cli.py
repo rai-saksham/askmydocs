@@ -1,4 +1,5 @@
 """Terminal chat: python -m app.cli"""
+
 from app import config
 from app.qa import answer
 from app.service import add_pdf

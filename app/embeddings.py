@@ -1,4 +1,5 @@
 """Local embedding model, loaded once."""
+
 from functools import lru_cache
 
 from app import config

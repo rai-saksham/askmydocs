@@ -1,4 +1,5 @@
 """Retrieval ablation, refusal accuracy and latency. Run: python -m eval.run_eval"""
+
 import json
 import statistics
 import tempfile
@@ -20,12 +21,17 @@ load_samples(store)
 answerable = [q for q in questions if q["gold"]]
 unanswerable = [q for q in questions if not q["gold"]]
 
-out = [f"# Results ({date.today()}, n={len(questions)}, directional)", "",
-       f"Provider: {config.LLM_PROVIDER} {config.LLM_MODEL or '(default)'}; "
-       f"embeddings: {config.EMBEDDING_MODEL}; reranker: {config.RERANK_MODEL}; "
-       f"chunks: {config.CHUNK_SIZE}/{config.CHUNK_OVERLAP}; top-k: {config.TOP_K}; "
-       f"threshold: {config.REFUSAL_THRESHOLD}", "",
-       "| Mode | Hit-rate@5 | Recall@5 |", "|---|---|---|"]
+out = [
+    f"# Results ({date.today()}, n={len(questions)}, directional)",
+    "",
+    f"Provider: {config.LLM_PROVIDER} {config.LLM_MODEL or '(default)'}; "
+    f"embeddings: {config.EMBEDDING_MODEL}; reranker: {config.RERANK_MODEL}; "
+    f"chunks: {config.CHUNK_SIZE}/{config.CHUNK_OVERLAP}; top-k: {config.TOP_K}; "
+    f"threshold: {config.REFUSAL_THRESHOLD}",
+    "",
+    "| Mode | Hit-rate@5 | Recall@5 |",
+    "|---|---|---|",
+]
 for mode in ("vector", "hybrid", "hybrid_rerank"):
     hit, recall = [], []
     for q in answerable:
@@ -41,8 +47,11 @@ for q in questions:
     rows.append({**q, **r})
     time.sleep(10)  # stay under free-tier rate limits
 refused = sum(r["answer"] == REFUSAL for r in rows if not r["gold"])
-out += ["", f"Refusal accuracy: {refused}/{len(unanswerable)}",
-        f"Latency p50: {statistics.median(r['latency_ms'] for r in rows)} ms"]
+out += [
+    "",
+    f"Refusal accuracy: {refused}/{len(unanswerable)}",
+    f"Latency p50: {statistics.median(r['latency_ms'] for r in rows)} ms",
+]
 (HERE / "results.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 with (HERE / "answers.jsonl").open("w", encoding="utf-8") as f:
     f.writelines(json.dumps(r) + "\n" for r in rows)
